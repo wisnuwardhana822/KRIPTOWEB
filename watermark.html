@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020617">
+
+    <title>Invisible Watermark | KRIPTO-WEB</title>
+
+    <link rel="stylesheet" href="watermark.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">🔐 KRIPTO-WEB</a>
+    <span class="online">IMAGE SECURITY MODULE</span>
+</nav>
+
+<main class="container">
+
+    <header class="hero">
+        <div class="eyebrow">DIGITAL IMAGE PROTECTION SYSTEM</div>
+
+        <h1>INVISIBLE <span>WATERMARK</span></h1>
+
+        <p>
+            Lindungi identitas foto dengan teknologi
+            invisible digital watermark menggunakan
+            metode Discrete Wavelet Transform (DWT)
+            dan Discrete Cosine Transform (DCT).
+        </p>
+
+        <div class="method">
+            HYBRID HAAR-DWT + BLOCK-DCT
+        </div>
+    </header>
+
+    <div class="notice">
+        <strong>INFORMATION:</strong>
+        Watermark disisipkan ke dalam koefisien frekuensi
+        gambar sehingga tidak menampilkan logo atau tulisan
+        secara langsung pada foto.
+        Gunakan PNG untuk mempertahankan hasil watermark.
+    </div>
+
+    <!-- ENCODER -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <span>01 / EMBED WATERMARK</span>
+            <small>ENCODER</small>
+        </div>
+
+        <div class="grid">
+
+            <div>
+
+                <label class="upload" for="imageInput">
+
+                    <span class="upload-icon">＋</span>
+
+                    <b>UPLOAD FOTO</b>
+
+                    <small>
+                        PNG, JPG, WEBP
+                    </small>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/png,image/jpeg,image/webp"
+                    >
+
+                </label>
+
+                <div id="previewWrap" class="preview hidden">
+
+                    <img id="preview" alt="Foto asli">
+
+                    <div id="imageInfo"></div>
+
+                </div>
+
+            </div>
+
+            <div class="form-area">
+
+                <label for="owner">
+                    Identitas / Pesan Watermark
+                </label>
+
+                <textarea
+                    id="owner"
+                    maxlength="160"
+                    placeholder="Contoh: © KRIPTO-WEB | ID: KW-2026-001"
+                ></textarea>
+
+                <div class="counter">
+                    <span>Pesan tersembunyi</span>
+                    <span id="charCount">0/160</span>
+                </div>
+
+                <label for="strength">
+                    Kekuatan Watermark:
+                    <b id="strengthValue">24</b>
+                </label>
+
+                <input
+                    type="range"
+                    id="strength"
+                    min="8"
+                    max="60"
+                    value="24"
+                >
+
+                <div class="range-hint">
+                    <span>Lebih halus</span>
+                    <span>Lebih kuat</span>
+                </div>
+
+                <button id="embedBtn" class="primary" disabled>
+                    ◆ SISIPKAN WATERMARK
+                </button>
+
+                <p class="hint">
+                    Kekuatan lebih tinggi dapat meningkatkan
+                    kemampuan deteksi, tetapi juga dapat
+                    meningkatkan perubahan visual.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="embedStatus" class="status"></div>
+
+        <div id="resultWrap" class="result hidden">
+
+            <div>
+                <b>HASIL INVISIBLE WATERMARK</b>
+
+                <p>
+                    Watermark berhasil diproses.
+                    Unduh gambar dalam format PNG.
+                </p>
+            </div>
+
+            <img id="resultPreview" alt="Hasil watermark">
+
+            <button id="downloadBtn" class="secondary">
+                ↓ DOWNLOAD FOTO PNG
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- DETECTOR -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <span>02 / DETECT WATERMARK</span>
+            <small>DECODER</small>
+        </div>
+
+        <div class="detector">
+
+            <label class="upload compact" for="detectInput">
+
+                <span class="upload-icon">⌕</span>
+
+                <b>UPLOAD FOTO UNTUK DIPERIKSA</b>
+
+                <small>
+                    Pilih foto yang sudah diberi watermark
+                </small>
+
+                <input
+                    type="file"
+                    id="detectInput"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+            </label>
+
+            <button id="detectBtn" class="secondary" disabled>
+                ◎ DETECT WATERMARK
+            </button>
+
+        </div>
+
+        <div id="detectStatus" class="status"></div>
+
+        <div id="detectedResult" class="detected hidden">
+
+            <div class="detected-head">
+                <span>HASIL PEMERIKSAAN</span>
+                <b id="detectBadge">WATERMARK VALID</b>
+            </div>
+
+            <pre id="detectedText"></pre>
+
+            <small id="detectDetails"></small>
+
+        </div>
+
+    </section>
+
+    <!-- ALGORITHM EXPLANATION -->
+
+    <section class="panel info">
+
+        <div class="panel-title">
+            <span>03 / ALGORITHM PROCESS</span>
+            <small>LEARNING NOTES</small>
+        </div>
+
+        <div class="steps">
+
+            <article>
+                <b>1. Discrete Wavelet Transform (DWT)</b>
+
+                <p>
+                    DWT memisahkan gambar menjadi beberapa
+                    subband frekuensi, yaitu LL, LH, HL,
+                    dan HH menggunakan transformasi Haar.
+                </p>
+            </article>
+
+            <article>
+                <b>2. Discrete Cosine Transform (DCT)</b>
+
+                <p>
+                    Subband LL dibagi menjadi blok 8×8.
+                    DCT mengubah setiap blok menjadi
+                    koefisien frekuensi.
+                </p>
+            </article>
+
+            <article>
+                <b>3. Watermark Embedding</b>
+
+                <p>
+                    Pesan identitas diubah menjadi bit
+                    biner dan disisipkan melalui perubahan
+                    hubungan koefisien frekuensi.
+                </p>
+            </article>
+
+            <article>
+                <b>4. Inverse Transform</b>
+
+                <p>
+                    Inverse DCT dan Inverse DWT digunakan
+                    untuk membentuk kembali gambar yang
+                    sudah memiliki watermark tersembunyi.
+                </p>
+            </article>
+
+            <article>
+                <b>5. Watermark Detection</b>
+
+                <p>
+                    Detector membaca koefisien gambar
+                    dan memeriksa apakah pesan watermark
+                    dapat ditemukan kembali.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <a href="index.html">← KEMBALI KE DASHBOARD</a>
+
+        <p>
+            KRIPTO-WEB | CLASSIC CRYPTOGRAPHY
+            & DIGITAL WATERMARK LABORATORY
+        </p>
+    </footer>
+
+</main>
+
+<script src="watermark.js"></script>
+
+</body>
+</html>
