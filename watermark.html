@@ -6,9 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#020617">
 
-    <title>Invisible Watermark | KRIPTO-WEB</title>
+    <title>Digital Watermark | KRIPTO-WEB</title>
 
+    <!-- CSS WATERMARK LAMA -->
     <link rel="stylesheet" href="watermark.css">
+
+    <!-- CSS VISIBLE WATERMARK BARU -->
+    <link rel="stylesheet" href="visible-watermark.css">
 </head>
 
 <body>
@@ -23,34 +27,290 @@
     <header class="hero">
         <div class="eyebrow">DIGITAL IMAGE PROTECTION SYSTEM</div>
 
-        <h1>INVISIBLE <span>WATERMARK</span></h1>
+        <h1>DIGITAL <span>WATERMARK</span></h1>
 
         <p>
-            Lindungi identitas foto dengan teknologi
-            invisible digital watermark menggunakan
-            metode Discrete Wavelet Transform (DWT)
-            dan Discrete Cosine Transform (DCT).
+            Sistem perlindungan gambar menggunakan
+            Visible Watermark dan Invisible Digital
+            Watermark berbasis transformasi frekuensi.
         </p>
 
         <div class="method">
-            HYBRID HAAR-DWT + BLOCK-DCT
+            VISIBLE WATERMARK + HAAR-DWT + BLOCK-DCT
         </div>
     </header>
 
-    <div class="notice">
-        <strong>INFORMATION:</strong>
-        Watermark disisipkan ke dalam koefisien frekuensi
-        gambar sehingga tidak menampilkan logo atau tulisan
-        secara langsung pada foto.
-        Gunakan PNG untuk mempertahankan hasil watermark.
-    </div>
-
-    <!-- ENCODER -->
+    <!-- =====================================
+         01. VISIBLE WATERMARK
+    ====================================== -->
 
     <section class="panel">
 
         <div class="panel-title">
-            <span>01 / EMBED WATERMARK</span>
+            <span>01 / VISIBLE WATERMARK</span>
+            <small>IMAGE EDITOR</small>
+        </div>
+
+        <div class="vw-description">
+            Tambahkan tulisan watermark langsung pada foto.
+            Atur transparansi, ukuran, warna, efek timbul,
+            dan posisi tulisan sesuai kebutuhan.
+        </div>
+
+        <div class="vw-layout">
+
+            <!-- AREA PREVIEW -->
+
+            <div class="vw-preview-area">
+
+                <label class="vw-upload" for="vwImageInput">
+
+                    <span>＋</span>
+                    <b>UPLOAD FOTO</b>
+                    <small>PNG, JPG, WEBP</small>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="vwImageInput"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                >
+
+                <div class="vw-canvas-container">
+
+                    <canvas id="vwCanvas"></canvas>
+
+                    <div id="vwPlaceholder">
+                        Upload foto untuk memulai
+                    </div>
+
+                </div>
+
+                <div class="vw-drag-hint">
+                    ⓘ Geser tulisan pada foto untuk mengatur posisinya.
+                </div>
+
+                <div id="vwImageInfo" class="vw-image-info">
+                    Belum ada gambar yang dipilih.
+                </div>
+
+            </div>
+
+            <!-- PANEL PENGATURAN -->
+
+            <div class="vw-controls">
+
+                <div class="vw-control-group">
+
+                    <label for="vwText">
+                        Teks Watermark
+                    </label>
+
+                    <input
+                        type="text"
+                        id="vwText"
+                        maxlength="100"
+                        value="© KRIPTO-WEB"
+                        placeholder="Masukkan tulisan watermark"
+                    >
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label for="vwFont">
+                        Jenis Tulisan
+                    </label>
+
+                    <select id="vwFont">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label for="vwSize">
+                        Ukuran Tulisan:
+                        <b id="vwSizeValue">48 px</b>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="vwSize"
+                        min="12"
+                        max="120"
+                        value="48"
+                    >
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label for="vwOpacity">
+                        Transparansi:
+                        <b id="vwOpacityValue">45%</b>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="vwOpacity"
+                        min="5"
+                        max="100"
+                        value="45"
+                    >
+
+                    <div class="vw-range-label">
+                        <span>Samar</span>
+                        <span>Jelas</span>
+                    </div>
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label for="vwColor">
+                        Warna Tulisan
+                    </label>
+
+                    <div class="vw-color-row">
+
+                        <input
+                            type="color"
+                            id="vwColor"
+                            value="#ffffff"
+                        >
+
+                        <span>Atur warna watermark</span>
+
+                    </div>
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label for="vwRotation">
+                        Rotasi Tulisan:
+                        <b id="vwRotationValue">0°</b>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="vwRotation"
+                        min="-180"
+                        max="180"
+                        value="0"
+                    >
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label>
+                        Posisi Horizontal (X):
+                        <b id="vwXValue">50%</b>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="vwX"
+                        min="0"
+                        max="100"
+                        value="50"
+                    >
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label>
+                        Posisi Vertikal (Y):
+                        <b id="vwYValue">50%</b>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="vwY"
+                        min="0"
+                        max="100"
+                        value="50"
+                    >
+
+                </div>
+
+                <div class="vw-control-group">
+
+                    <label class="vw-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="vwEmboss"
+                            checked
+                        >
+
+                        <span>
+                            Aktifkan efek tulisan timbul (3D)
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <div class="vw-button-group">
+
+                    <button
+                        type="button"
+                        id="vwReset"
+                        class="vw-reset"
+                    >
+                        ↺ RESET POSISI
+                    </button>
+
+                    <button
+                        type="button"
+                        id="vwDownload"
+                        class="vw-download"
+                        disabled
+                    >
+                        ↓ DOWNLOAD FOTO PNG
+                    </button>
+
+                </div>
+
+                <div id="vwStatus" class="vw-status">
+                    Silakan upload foto terlebih dahulu.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         02. INVISIBLE WATERMARK ENCODER
+         ALGORITMA LAMA TETAP DIPERTAHANKAN
+    ====================================== -->
+
+    <div class="notice">
+        <strong>INFORMATION:</strong>
+        Invisible Watermark disisipkan ke dalam
+        koefisien frekuensi gambar sehingga tidak
+        menampilkan tulisan secara langsung pada foto.
+        Metode yang digunakan adalah Haar DWT,
+        Block DCT, dan QIM.
+    </div>
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <span>02 / EMBED INVISIBLE WATERMARK</span>
             <small>ENCODER</small>
         </div>
 
@@ -64,9 +324,7 @@
 
                     <b>UPLOAD FOTO</b>
 
-                    <small>
-                        PNG, JPG, WEBP
-                    </small>
+                    <small>PNG, JPG, WEBP</small>
 
                     <input
                         type="file"
@@ -158,12 +416,14 @@
 
     </section>
 
-    <!-- DETECTOR -->
+    <!-- =====================================
+         03. INVISIBLE WATERMARK DETECTOR
+    ====================================== -->
 
     <section class="panel">
 
         <div class="panel-title">
-            <span>02 / DETECT WATERMARK</span>
+            <span>03 / DETECT INVISIBLE WATERMARK</span>
             <small>DECODER</small>
         </div>
 
@@ -176,7 +436,7 @@
                 <b>UPLOAD FOTO UNTUK DIPERIKSA</b>
 
                 <small>
-                    Pilih foto yang sudah diberi watermark
+                    Pilih foto yang sudah diberi invisible watermark
                 </small>
 
                 <input
@@ -210,50 +470,57 @@
 
     </section>
 
-    <!-- ALGORITHM EXPLANATION -->
+    <!-- =====================================
+         04. ALGORITHM EXPLANATION
+    ====================================== -->
 
     <section class="panel info">
 
         <div class="panel-title">
-            <span>03 / ALGORITHM PROCESS</span>
+            <span>04 / ALGORITHM PROCESS</span>
             <small>LEARNING NOTES</small>
         </div>
 
         <div class="steps">
 
             <article>
-                <b>1. Discrete Wavelet Transform (DWT)</b>
-
+                <b>1. Visible Watermark</b>
                 <p>
-                    DWT memisahkan gambar menjadi beberapa
-                    subband frekuensi, yaitu LL, LH, HL,
-                    dan HH menggunakan transformasi Haar.
+                    Tulisan identitas ditambahkan langsung
+                    pada permukaan gambar dengan pengaturan
+                    posisi, ukuran, warna, dan transparansi.
                 </p>
             </article>
 
             <article>
-                <b>2. Discrete Cosine Transform (DCT)</b>
-
+                <b>2. Discrete Wavelet Transform (DWT)</b>
                 <p>
-                    Subband LL dibagi menjadi blok 8×8.
+                    DWT memisahkan gambar menjadi subband
+                    frekuensi LL, LH, HL, dan HH menggunakan
+                    transformasi Haar.
+                </p>
+            </article>
+
+            <article>
+                <b>3. Discrete Cosine Transform (DCT)</b>
+                <p>
+                    Subband LL dibagi menjadi blok 4×4.
                     DCT mengubah setiap blok menjadi
                     koefisien frekuensi.
                 </p>
             </article>
 
             <article>
-                <b>3. Watermark Embedding</b>
-
+                <b>4. Watermark Embedding</b>
                 <p>
                     Pesan identitas diubah menjadi bit
                     biner dan disisipkan melalui perubahan
-                    hubungan koefisien frekuensi.
+                    hubungan koefisien frekuensi dengan QIM.
                 </p>
             </article>
 
             <article>
-                <b>4. Inverse Transform</b>
-
+                <b>5. Inverse Transform</b>
                 <p>
                     Inverse DCT dan Inverse DWT digunakan
                     untuk membentuk kembali gambar yang
@@ -262,8 +529,7 @@
             </article>
 
             <article>
-                <b>5. Watermark Detection</b>
-
+                <b>6. Watermark Detection</b>
                 <p>
                     Detector membaca koefisien gambar
                     dan memeriksa apakah pesan watermark
@@ -286,7 +552,11 @@
 
 </main>
 
+<!-- JAVASCRIPT INVISIBLE WATERMARK LAMA -->
 <script src="watermark.js"></script>
+
+<!-- JAVASCRIPT VISIBLE WATERMARK BARU -->
+<script src="visible-watermark.js"></script>
 
 </body>
 </html>

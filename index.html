@@ -35,48 +35,80 @@
         <div class="sidebar-label">WORKSPACE</div>
 
         <nav class="side-nav">
+
             <a href="#overview" class="nav-link active">
                 <span>▦</span> Dashboard
             </a>
+
             <a href="#progress" class="nav-link">
                 <span>◷</span> My Progress
             </a>
+
             <a href="#modules" class="nav-link">
                 <span>⌘</span> Learning Modules
             </a>
+
             <a href="#achievements" class="nav-link">
                 <span>♛</span> Achievements
             </a>
+
             <a href="#terminal" class="nav-link">
                 <span>⌨</span> System Terminal
             </a>
+
         </nav>
 
-        <div class="sidebar-label tools-label">SECURITY TOOLS</div>
+        <div class="sidebar-label tools-label">
+            SECURITY TOOLS
+        </div>
+
+        <!-- INVISIBLE WATERMARK -->
 
         <a href="watermark.html" class="sidebar-tool">
             <span class="tool-icon">🛡️</span>
+
             <span>
                 <strong>Invisible Watermark</strong>
                 <small>Image Security Module</small>
             </span>
+
             <span class="tool-arrow">↗</span>
         </a>
 
+
+        <!-- STEGOTEXT -->
+
+        <a href="stegotext.html" class="sidebar-tool">
+            <span class="tool-icon">📝</span>
+
+            <span>
+                <strong>Stegotext</strong>
+                <small>Text Steganography Module</small>
+            </span>
+
+            <span class="tool-arrow">↗</span>
+        </a>
+
+
         <div class="sidebar-bottom">
+
             <div class="online-indicator">
                 <span></span> SYSTEM OPERATIONAL
             </div>
+
             <p>KRIPTO-WEB v3.0</p>
+
         </div>
 
     </aside>
 
 
     <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
         <!-- TOPBAR -->
+
         <header class="topbar">
 
             <div class="breadcrumb">
@@ -86,17 +118,22 @@
             </div>
 
             <div class="topbar-right">
+
                 <div class="date-display" id="currentDate">
                     Learning Laboratory
                 </div>
 
                 <div class="profile">
+
                     <div class="profile-avatar">K</div>
+
                     <div class="profile-info">
                         <strong>Student</strong>
                         <small>Cryptography Learner</small>
                     </div>
+
                 </div>
+
             </div>
 
         </header>
@@ -105,6 +142,7 @@
         <div class="content-wrapper">
 
             <!-- WELCOME HERO -->
+
             <section class="welcome-section" id="overview">
 
                 <div class="welcome-content">
@@ -126,6 +164,7 @@
                     </p>
 
                     <div class="welcome-actions">
+
                         <a href="#modules" class="primary-button">
                             Explore Modules <span>→</span>
                         </a>
@@ -133,11 +172,14 @@
                         <a href="#progress" class="secondary-button">
                             View Progress
                         </a>
+
                     </div>
 
                 </div>
 
+
                 <div class="hero-visual">
+
                     <div class="visual-circle circle-one"></div>
                     <div class="visual-circle circle-two"></div>
                     <div class="visual-lock">🔐</div>
@@ -146,25 +188,31 @@
                         <span>SECURE</span>
                         <strong>ENCRYPTION SYSTEM</strong>
                     </div>
+
                 </div>
 
             </section>
 
 
             <!-- OVERVIEW -->
+
             <div class="section-heading">
+
                 <div>
                     <span class="section-kicker">OVERVIEW</span>
                     <h2>Learning Dashboard</h2>
                     <p>Your cryptography learning activity at a glance.</p>
                 </div>
+
             </div>
 
 
             <!-- STATISTICS -->
+
             <section class="stats-grid">
 
                 <div class="stat-card">
+
                     <div class="stat-top">
                         <div class="stat-icon blue-icon">⌘</div>
                         <span class="stat-caption">AVAILABLE</span>
@@ -172,12 +220,16 @@
 
                     <h3>6</h3>
                     <p>Cipher Algorithms</p>
+
                     <div class="stat-bottom">
                         Classical cryptography
                     </div>
+
                 </div>
 
+
                 <div class="stat-card">
+
                     <div class="stat-top">
                         <div class="stat-icon green-icon">✓</div>
                         <span class="stat-caption">TRACKING</span>
@@ -185,12 +237,16 @@
 
                     <h3 id="completedStat">0</h3>
                     <p>Completed Modules</p>
+
                     <div class="stat-bottom">
                         Based on saved progress
                     </div>
+
                 </div>
 
+
                 <div class="stat-card">
+
                     <div class="stat-top">
                         <div class="stat-icon purple-icon">◈</div>
                         <span class="stat-caption">PLATFORM</span>
@@ -198,18 +254,22 @@
 
                     <h3>100%</h3>
                     <p>Offline Learning</p>
+
                     <div class="stat-bottom">
                         Local learning environment
                     </div>
+
                 </div>
 
             </section>
 
 
             <!-- PROGRESS -->
+
             <section class="panel" id="progress">
 
                 <div class="panel-heading">
+
                     <div>
                         <span class="section-kicker">YOUR ACTIVITY</span>
                         <h2>Learning Progress</h2>
@@ -218,11 +278,14 @@
                     <span class="status-badge" id="progressStatus">
                         <span></span> In Progress
                     </span>
+
                 </div>
+
 
                 <div class="progress-content">
 
                     <div class="progress-info">
+
                         <div>
                             <strong>Overall Completion</strong>
                             <p>Track your completed cipher algorithms.</p>
@@ -231,7 +294,9 @@
                         <strong class="progress-percentage" id="progressNumber">
                             0%
                         </strong>
+
                     </div>
+
 
                     <div
                         class="progress-bar"
@@ -241,12 +306,20 @@
                         aria-valuemax="100"
                         aria-valuenow="0"
                     >
+
                         <div class="progress-fill" id="progressFill"></div>
+
                     </div>
 
+
                     <div class="progress-footer">
-                        <span id="progressText">0 / 6 Cipher Completed</span>
+
+                        <span id="progressText">
+                            0 / 6 Cipher Completed
+                        </span>
+
                         <span>6 Total Cipher Modules</span>
+
                     </div>
 
                 </div>
@@ -255,21 +328,26 @@
 
 
             <!-- LEARNING MODULES -->
+
             <section class="panel modules-panel" id="modules">
 
                 <div class="panel-heading">
+
                     <div>
                         <span class="section-kicker">LEARNING LIBRARY</span>
                         <h2>Cryptography Modules</h2>
                         <p>Select an algorithm to start learning.</p>
                     </div>
 
-                    <span class="module-count">07 MODULES</span>
+                    <span class="module-count">08 MODULES</span>
+
                 </div>
 
 
                 <!-- SEARCH -->
+
                 <div class="search-wrapper">
+
                     <span class="search-icon">⌕</span>
 
                     <input
@@ -280,160 +358,267 @@
                     >
 
                     <span class="search-shortcut">SEARCH</span>
+
                 </div>
 
 
                 <!-- MODULE GRID -->
+
                 <div id="cipherList" class="cipher-grid">
 
+
+                    <!-- 01 ROT13 -->
+
                     <article class="cipher-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-green">R</div>
                             <span class="level-badge beginner">BEGINNER</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">01 / SUBSTITUTION</span>
+
+                            <span class="card-number">
+                                01 / SUBSTITUTION
+                            </span>
+
                             <h3>ROT13 Cipher</h3>
+
                             <p>
                                 Learn a simple letter substitution technique
                                 using a rotation of thirteen positions.
                             </p>
+
                         </div>
 
                         <a href="rot13.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 02 CAESAR -->
+
                     <article class="cipher-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-green">C</div>
                             <span class="level-badge beginner">BEGINNER</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">02 / SUBSTITUTION</span>
+
+                            <span class="card-number">
+                                02 / SUBSTITUTION
+                            </span>
+
                             <h3>Caesar Cipher</h3>
+
                             <p>
                                 Understand shift-based encryption and
                                 how alphabet positions are transformed.
                             </p>
+
                         </div>
 
                         <a href="caesar.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 03 ATBASH -->
+
                     <article class="cipher-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-yellow">A</div>
                             <span class="level-badge intermediate">INTERMEDIATE</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">03 / SUBSTITUTION</span>
+
+                            <span class="card-number">
+                                03 / SUBSTITUTION
+                            </span>
+
                             <h3>Atbash Cipher</h3>
+
                             <p>
                                 Explore alphabet reversal and the principles
                                 of symmetrical substitution.
                             </p>
+
                         </div>
 
                         <a href="atbash.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 04 TRANSPOSITION -->
+
                     <article class="cipher-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-orange">T</div>
                             <span class="level-badge advanced">ADVANCED</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">04 / TRANSPOSITION</span>
+
+                            <span class="card-number">
+                                04 / TRANSPOSITION
+                            </span>
+
                             <h3>Transposition Cipher</h3>
+
                             <p>
                                 Learn how plaintext characters are
                                 rearranged to create encrypted messages.
                             </p>
+
                         </div>
 
                         <a href="transposisi.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 05 VERTICAL PERMUTATION -->
+
                     <article class="cipher-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-red">V</div>
                             <span class="level-badge expert">EXPERT</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">05 / PERMUTATION</span>
+
+                            <span class="card-number">
+                                05 / PERMUTATION
+                            </span>
+
                             <h3>Vertical Permutation</h3>
+
                             <p>
                                 Study column-based permutation and
                                 structured encryption techniques.
                             </p>
+
                         </div>
 
                         <a href="vertikal.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 06 VIGENERE -->
+
                     <article class="cipher-card master-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-purple">V</div>
                             <span class="level-badge master">MASTER</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">06 / POLYALPHABETIC</span>
+
+                            <span class="card-number">
+                                06 / POLYALPHABETIC
+                            </span>
+
                             <h3>Vigenere Cipher</h3>
+
                             <p>
                                 Discover keyword-based encryption
                                 through multiple alphabet shifts.
                             </p>
+
                         </div>
 
                         <a href="vigenere.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
 
+                    <!-- 07 INVISIBLE WATERMARK -->
+
                     <article class="cipher-card watermark-card">
+
                         <div class="card-top">
                             <div class="algorithm-icon icon-cyan">W</div>
                             <span class="level-badge security">IMAGE SECURITY</span>
                         </div>
 
                         <div class="card-content">
-                            <span class="card-number">07 / DIGITAL PROTECTION</span>
+
+                            <span class="card-number">
+                                07 / DIGITAL PROTECTION
+                            </span>
+
                             <h3>Invisible Watermark</h3>
+
                             <p>
                                 Protect image identity using Discrete
                                 Wavelet Transform (DWT) and Discrete
                                 Cosine Transform (DCT).
                             </p>
+
                         </div>
 
                         <a href="watermark.html" class="module-link">
                             Open Module <span>→</span>
                         </a>
+
                     </article>
 
+
+                    <!-- 08 STEGOTEXT -->
+
+                    <article class="cipher-card watermark-card">
+
+                        <div class="card-top">
+                            <div class="algorithm-icon icon-cyan">S</div>
+                            <span class="level-badge security">TEXT SECURITY</span>
+                        </div>
+
+                        <div class="card-content">
+
+                            <span class="card-number">
+                                08 / TEXT STEGANOGRAPHY
+                            </span>
+
+                            <h3>Stegotext</h3>
+
+                            <p>
+                                Hide secret messages inside ordinary text
+                                using first-letter and last-letter
+                                steganography techniques.
+                            </p>
+
+                        </div>
+
+                        <a href="stegotext.html" class="module-link">
+                            Open Module <span>→</span>
+                        </a>
+
+                    </article>
+
+
                 </div>
+
 
                 <div class="no-results" id="noResults">
                     No matching module found.
@@ -443,43 +628,61 @@
 
 
             <!-- ACHIEVEMENTS -->
+
             <section class="panel" id="achievements">
 
                 <div class="panel-heading">
+
                     <div>
                         <span class="section-kicker">MILESTONES</span>
                         <h2>Achievements</h2>
                         <p>Milestones earned during your learning journey.</p>
                     </div>
+
                 </div>
+
 
                 <div class="achievement-grid">
 
                     <div class="achievement-item" id="achievementFirst">
+
                         <div class="achievement-icon">🏅</div>
+
                         <div>
                             <strong>First Encryption</strong>
                             <small>Complete your first cipher module.</small>
                         </div>
+
                         <span class="achievement-state">LOCKED</span>
+
                     </div>
 
+
                     <div class="achievement-item" id="achievementExplorer">
+
                         <div class="achievement-icon">🥇</div>
+
                         <div>
                             <strong>Cipher Explorer</strong>
                             <small>Complete five cipher modules.</small>
                         </div>
+
                         <span class="achievement-state">LOCKED</span>
+
                     </div>
 
+
                     <div class="achievement-item" id="achievementMaster">
+
                         <div class="achievement-icon">👑</div>
+
                         <div>
                             <strong>Vigenere Master</strong>
                             <small>Complete the Vigenere module.</small>
                         </div>
+
                         <span class="achievement-state">LOCKED</span>
+
                     </div>
 
                 </div>
@@ -488,9 +691,11 @@
 
 
             <!-- TERMINAL -->
+
             <section class="panel terminal-panel" id="terminal">
 
                 <div class="panel-heading">
+
                     <div>
                         <span class="section-kicker">SYSTEM MONITOR</span>
                         <h2>Global Terminal</h2>
@@ -499,11 +704,14 @@
                     <span class="terminal-live">
                         <span></span> LIVE
                     </span>
+
                 </div>
+
 
                 <div class="terminal-window">
 
                     <div class="terminal-header">
+
                         <div class="terminal-dots">
                             <span></span>
                             <span></span>
@@ -512,7 +720,9 @@
 
                         <span>KRIPTO-WEB SYSTEM CONSOLE</span>
                         <span>LOCAL</span>
+
                     </div>
+
 
                     <div id="globalTerminal" class="terminal-body">
                         <div>&gt; SYSTEM READY_</div>
@@ -524,7 +734,9 @@
 
 
             <!-- FOOTER -->
+
             <footer class="footer">
+
                 <div>
                     <strong>KRIPTO-WEB</strong>
                     <p>Classic Cryptography Learning Laboratory</p>
@@ -534,7 +746,9 @@
                     Developed by Wisnu Wardhana
                     <span>© 2026 KRIPTO-WEB</span>
                 </div>
+
             </footer>
+
 
         </div>
 
@@ -542,7 +756,46 @@
 
 </div>
 
+
+<!-- MAIN JAVASCRIPT -->
+
 <script src="script.js"></script>
+
+
+<!-- SERVICE WORKER REGISTRATION -->
+
+<script>
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", () => {
+
+            navigator.serviceWorker.register("./service-worker.js")
+
+                .then(registration => {
+
+                    console.log(
+                        "KRIPTO-WEB Service Worker registered:",
+                        registration.scope
+                    );
+
+                })
+
+                .catch(error => {
+
+                    console.error(
+                        "Service Worker registration failed:",
+                        error
+                    );
+
+                });
+
+        });
+
+    }
+
+</script>
+
 
 </body>
 </html>

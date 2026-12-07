@@ -1,0 +1,327 @@
+
+/* ==========================================
+   KRIPTO-WEB
+   VISIBLE WATERMARK EDITOR
+   ========================================== */
+
+.vw-description {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.8;
+}
+
+.vw-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* PREVIEW */
+
+.vw-preview-area {
+    min-width: 0;
+}
+
+.vw-upload {
+    min-height: 115px;
+    border: 1px dashed #38bdf8;
+    border-radius: 12px;
+    background: #111c32;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.vw-upload:hover {
+    background: #172a45;
+    border-color: #818cf8;
+}
+
+.vw-upload span {
+    font-size: 30px;
+    color: #38bdf8;
+}
+
+.vw-upload b {
+    font-size: 13px;
+    color: #e2e8f0;
+    letter-spacing: 1px;
+}
+
+.vw-upload small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.vw-canvas-container {
+    width: 100%;
+    min-height: 260px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #1e3150;
+    background:
+        repeating-conic-gradient(
+            #172033 0% 25%,
+            #0b1224 0% 50%
+        ) 50% / 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#vwCanvas {
+    display: none;
+    max-width: 100%;
+    max-height: 650px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: grab;
+    touch-action: none;
+    border-radius: 5px;
+}
+
+#vwCanvas:active {
+    cursor: grabbing;
+}
+
+#vwPlaceholder {
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+.vw-drag-hint {
+    color: #38bdf8;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.vw-image-info {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* CONTROL PANEL */
+
+.vw-controls {
+    background: #111c32;
+    border: 1px solid #1e3150;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.vw-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vw-control-group > label {
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vw-control-group > label b {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.vw-control-group input[type="text"],
+.vw-control-group select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #263c5c;
+    border-radius: 8px;
+    background: #071124;
+    color: #e2e8f0;
+    outline: none;
+    font-size: 13px;
+}
+
+.vw-control-group input[type="text"]:focus,
+.vw-control-group select:focus {
+    border-color: #38bdf8;
+}
+
+.vw-control-group input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+.vw-range-label {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.vw-color-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.vw-color-row input[type="color"] {
+    width: 48px;
+    height: 38px;
+    padding: 3px;
+    background: #071124;
+    border: 1px solid #263c5c;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.vw-checkbox {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 10px !important;
+    cursor: pointer;
+}
+
+.vw-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #38bdf8;
+}
+
+.vw-checkbox span {
+    font-size: 12px;
+    color: #e2e8f0;
+}
+
+/* BUTTONS */
+
+.vw-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.vw-button-group button {
+    width: 100%;
+    min-height: 45px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.vw-reset {
+    color: #38bdf8;
+    background: #102b42;
+    border: 1px solid #1e5678 !important;
+}
+
+.vw-reset:hover {
+    background: #17405e;
+}
+
+.vw-download {
+    color: #020617;
+    background: linear-gradient(
+        100deg,
+        #38bdf8,
+        #818cf8
+    );
+}
+
+.vw-download:hover:not(:disabled) {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.vw-download:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* STATUS */
+
+.vw-status {
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #071124;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.vw-status.success {
+    color: #34d399;
+    border: 1px solid #145c47;
+}
+
+.vw-status.error {
+    color: #fb7185;
+    border: 1px solid #7f1d35;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .vw-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .vw-controls {
+        padding: 16px;
+    }
+
+    .vw-canvas-container {
+        min-height: 220px;
+    }
+
+    #vwCanvas {
+        max-height: 500px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .vw-description {
+        font-size: 12px;
+    }
+
+    .vw-canvas-container {
+        min-height: 180px;
+        padding: 8px;
+    }
+
+    #vwCanvas {
+        max-height: 380px;
+    }
+
+    .vw-control-group > label {
+        font-size: 11px;
+    }
+
+}

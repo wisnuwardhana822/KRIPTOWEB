@@ -2,14 +2,15 @@
 /* =====================================================
    KRIPTO-WEB
    INVISIBLE DIGITAL WATERMARK
+   FINAL VERSION
    Method: Haar DWT + Block DCT + QIM
    ===================================================== */
 
 "use strict";
 
-/* ==============================
+/* =====================================================
    1. CONFIGURATION
-============================== */
+   ===================================================== */
 
 const WM_CONFIG = {
     magic: "KWDM",
@@ -17,7 +18,6 @@ const WM_CONFIG = {
     maxImageSize: 1024,
     blockSize: 4,
 
-    // Koefisien pasangan DCT
     coefficientPairs: [
         [[1, 2], [2, 1]],
         [[1, 3], [3, 1]]
@@ -28,9 +28,10 @@ let originalImage = null;
 let watermarkedBlob = null;
 let detectorImage = null;
 
-/* ==============================
+
+/* =====================================================
    2. DOM ELEMENTS
-============================== */
+   ===================================================== */
 
 const imageInput = document.getElementById("imageInput");
 const detectInput = document.getElementById("detectInput");
@@ -62,11 +63,16 @@ const detectBadge = document.getElementById("detectBadge");
 const detectDetails = document.getElementById("detectDetails");
 
 
-/* ==============================
+/* =====================================================
    3. GENERAL UTILITIES
-============================== */
+   ===================================================== */
 
 function setStatus(element, message, type = "") {
+    if (!element) {
+        console.error(message);
+        return;
+    }
+
     element.textContent = message;
     element.className = "status " + type;
 }
@@ -81,6 +87,7 @@ function nextEven(value) {
 
 function formatBytes(bytes) {
     if (bytes < 1024) return bytes + " B";
+
     if (bytes < 1024 * 1024) {
         return (bytes / 1024).toFixed(1) + " KB";
     }
@@ -89,9 +96,9 @@ function formatBytes(bytes) {
 }
 
 
-/* ==============================
+/* =====================================================
    4. IMAGE LOADER
-============================== */
+   ===================================================== */
 
 function loadImage(file) {
     return new Promise((resolve, reject) => {
@@ -122,12 +129,18 @@ function loadImage(file) {
             );
 
             const canvas = document.createElement("canvas");
+
             canvas.width = width;
             canvas.height = height;
 
             const ctx = canvas.getContext("2d", {
                 willReadFrequently: true
             });
+
+            if (!ctx) {
+                reject(new Error("Canvas tidak dapat digunakan."));
+                return;
+            }
 
             ctx.drawImage(img, 0, 0, width, height);
 
@@ -152,13 +165,14 @@ function loadImage(file) {
 }
 
 
-/* ==============================
+/* =====================================================
    5. RGB TO LUMINANCE
-============================== */
+   ===================================================== */
 
 function extractLuminance(imageData) {
 
     const { data, width, height } = imageData;
+
     const Y = new Float64Array(width * height);
 
     for (let i = 0; i < width * height; i++) {
@@ -175,9 +189,9 @@ function extractLuminance(imageData) {
 }
 
 
-/* ==============================
+/* =====================================================
    6. HAAR DWT
-============================== */
+   ===================================================== */
 
 function haarDWT(input, width, height) {
 
@@ -220,9 +234,9 @@ function haarDWT(input, width, height) {
 }
 
 
-/* ==============================
+/* =====================================================
    7. INVERSE HAAR DWT
-============================== */
+   ===================================================== */
 
 function inverseHaarDWT(coefficients) {
 
@@ -266,9 +280,9 @@ function inverseHaarDWT(coefficients) {
 }
 
 
-/* ==============================
+/* =====================================================
    8. DCT MATRIX
-============================== */
+   ===================================================== */
 
 function createDCTMatrix(size) {
 
@@ -302,9 +316,9 @@ function createDCTMatrix(size) {
 const DCT_MATRIX = createDCTMatrix(4);
 
 
-/* ==============================
+/* =====================================================
    9. FORWARD 2D DCT
-============================== */
+   ===================================================== */
 
 function forwardDCT(block) {
 
@@ -320,32 +334,26 @@ function forwardDCT(block) {
         () => new Float64Array(N)
     );
 
-    // Horizontal transform
     for (let y = 0; y < N; y++) {
         for (let u = 0; u < N; u++) {
 
             let sum = 0;
 
             for (let x = 0; x < N; x++) {
-                sum +=
-                    block[y * N + x] *
-                    DCT_MATRIX[u][x];
+                sum += block[y * N + x] * DCT_MATRIX[u][x];
             }
 
             temp[y][u] = sum;
         }
     }
 
-    // Vertical transform
     for (let v = 0; v < N; v++) {
         for (let u = 0; u < N; u++) {
 
             let sum = 0;
 
             for (let y = 0; y < N; y++) {
-                sum +=
-                    DCT_MATRIX[v][y] *
-                    temp[y][u];
+                sum += DCT_MATRIX[v][y] * temp[y][u];
             }
 
             output[v][u] = sum;
@@ -356,9 +364,9 @@ function forwardDCT(block) {
 }
 
 
-/* ==============================
+/* =====================================================
    10. INVERSE 2D DCT
-============================== */
+   ===================================================== */
 
 function inverseDCT(coefficients) {
 
@@ -389,9 +397,9 @@ function inverseDCT(coefficients) {
 }
 
 
-/* ==============================
+/* =====================================================
    11. BLOCK DCT HELPERS
-============================== */
+   ===================================================== */
 
 function readBlock(LL, width, x, y) {
 
@@ -420,9 +428,9 @@ function writeBlock(LL, width, x, y, block) {
 }
 
 
-/* ==============================
+/* =====================================================
    12. BLOCK ITERATOR
-============================== */
+   ===================================================== */
 
 function forEachBlock(width, height, callback) {
 
@@ -441,9 +449,9 @@ function forEachBlock(width, height, callback) {
 }
 
 
-/* ==============================
+/* =====================================================
    13. BIT CONVERSION
-============================== */
+   ===================================================== */
 
 function bytesToBits(bytes) {
 
@@ -451,7 +459,6 @@ function bytesToBits(bytes) {
 
     for (const byte of bytes) {
         for (let i = 7; i >= 0; i--) {
-
             bits.push((byte >> i) & 1);
         }
     }
@@ -481,14 +488,10 @@ function bitsToBytes(bits) {
     return bytes;
 }
 
-function readBits(bits, start, length) {
-    return bitsToBytes(bits.slice(start, start + length));
-}
 
-
-/* ==============================
+/* =====================================================
    14. CHECKSUM
-============================== */
+   ===================================================== */
 
 function calculateChecksum(bytes) {
 
@@ -502,9 +505,9 @@ function calculateChecksum(bytes) {
 }
 
 
-/* ==============================
+/* =====================================================
    15. BUILD WATERMARK PAYLOAD
-============================== */
+   ===================================================== */
 
 function createPayload(message) {
 
@@ -520,17 +523,13 @@ function createPayload(message) {
 
     const checksum = calculateChecksum(messageBytes);
 
-    const payload = new Uint8Array(
-        8 + messageBytes.length
-    );
+    const payload = new Uint8Array(8 + messageBytes.length);
 
     payload.set(magicBytes, 0);
 
-    // Message length: 16-bit
     payload[4] = (messageBytes.length >> 8) & 255;
     payload[5] = messageBytes.length & 255;
 
-    // Checksum: 16-bit
     payload[6] = (checksum >> 8) & 255;
     payload[7] = checksum & 255;
 
@@ -540,9 +539,9 @@ function createPayload(message) {
 }
 
 
-/* ==============================
+/* =====================================================
    16. QIM EMBEDDING
-============================== */
+   ===================================================== */
 
 function embedQIM(coefficients, pair, bit, step) {
 
@@ -559,14 +558,13 @@ function embedQIM(coefficients, pair, bit, step) {
 
     let k = Math.round(quotient);
 
-    // Force the quantization index parity
     if ((k & 1) !== bit) {
 
         const lower = Math.floor(quotient);
         const upper = Math.ceil(quotient);
 
         const candidates = [lower, upper]
-            .filter(n => (n & 1) === bit);
+            .filter(n => (Math.abs(n) % 2) === bit);
 
         if (candidates.length === 0) {
             k += 1;
@@ -590,9 +588,9 @@ function embedQIM(coefficients, pair, bit, step) {
 }
 
 
-/* ==============================
+/* =====================================================
    17. QIM DETECTION
-============================== */
+   ===================================================== */
 
 function detectQIM(coefficients, pair, step) {
 
@@ -611,9 +609,9 @@ function detectQIM(coefficients, pair, step) {
 }
 
 
-/* ==============================
+/* =====================================================
    18. CAPACITY CALCULATION
-============================== */
+   ===================================================== */
 
 function calculateCapacity(width, height) {
 
@@ -623,18 +621,19 @@ function calculateCapacity(width, height) {
     const blocksX = Math.floor(llWidth / 4);
     const blocksY = Math.floor(llHeight / 4);
 
-    const totalBlocks = blocksX * blocksY;
-
-    // 2 bits per block
-    return totalBlocks * 2;
+    return blocksX * blocksY * 2;
 }
 
 
-/* ==============================
+/* =====================================================
    19. EMBED WATERMARK
-============================== */
+   ===================================================== */
 
 function embedWatermark(imageData, message, strength) {
+
+    if (!Number.isFinite(strength) || strength <= 0) {
+        throw new Error("Kekuatan watermark harus lebih besar dari 0.");
+    }
 
     const width = imageData.width;
     const height = imageData.height;
@@ -647,24 +646,17 @@ function embedWatermark(imageData, message, strength) {
     if (bits.length > capacity) {
 
         throw new Error(
-            "Kapasitas foto tidak cukup. " +
-            "Dibutuhkan " + bits.length +
-            " bit, tersedia " + capacity +
-            " bit. Gunakan foto beresolusi lebih besar."
+            "Kapasitas foto tidak cukup. Dibutuhkan " +
+            bits.length + " bit, tersedia " +
+            capacity + " bit. Gunakan foto beresolusi lebih besar."
         );
     }
 
     const Y = extractLuminance(imageData);
 
-    const coefficients = haarDWT(
-        Y,
-        width,
-        height
-    );
+    const coefficients = haarDWT(Y, width, height);
 
     const LL = coefficients.LL;
-
-    const step = strength;
 
     let bitIndex = 0;
 
@@ -684,7 +676,6 @@ function embedWatermark(imageData, message, strength) {
 
             const dct = forwardDCT(block);
 
-            // Two watermark bits per 4x4 block
             for (let p = 0; p < 2; p++) {
 
                 if (bitIndex >= bits.length) break;
@@ -693,7 +684,7 @@ function embedWatermark(imageData, message, strength) {
                     dct,
                     WM_CONFIG.coefficientPairs[p],
                     bits[bitIndex],
-                    step
+                    strength
                 );
 
                 bitIndex++;
@@ -717,7 +708,6 @@ function embedWatermark(imageData, message, strength) {
 
     const reconstructedY = inverseHaarDWT(coefficients);
 
-    // Reconstruct RGB while preserving color differences
     const output = new ImageData(
         new Uint8ClampedArray(imageData.data),
         width,
@@ -728,24 +718,24 @@ function embedWatermark(imageData, message, strength) {
 
         const p = i * 4;
 
-        const difference = reconstructedY[i] - Y[i];
+        const r = imageData.data[p];
+        const g = imageData.data[p + 1];
+        const b = imageData.data[p + 2];
 
-        output.data[p] = clamp(
-            imageData.data[p] + difference,
-            0, 255
+        const requestedDelta = reconstructedY[i] - Y[i];
+
+        const minChannel = Math.min(r, g, b);
+        const maxChannel = Math.max(r, g, b);
+
+        const safeDelta = clamp(
+            requestedDelta,
+            -minChannel,
+            255 - maxChannel
         );
 
-        output.data[p + 1] = clamp(
-            imageData.data[p + 1] + difference,
-            0, 255
-        );
-
-        output.data[p + 2] = clamp(
-            imageData.data[p + 2] + difference,
-            0, 255
-        );
-
-        // Alpha remains unchanged
+        output.data[p] = Math.round(r + safeDelta);
+        output.data[p + 1] = Math.round(g + safeDelta);
+        output.data[p + 2] = Math.round(b + safeDelta);
     }
 
     return {
@@ -757,30 +747,28 @@ function embedWatermark(imageData, message, strength) {
 }
 
 
-/* ==============================
+/* =====================================================
    20. DETECT WATERMARK
-============================== */
+   ===================================================== */
 
 function extractWatermark(imageData, strength) {
+
+    if (!Number.isFinite(strength) || strength <= 0) {
+        throw new Error("Nilai kekuatan watermark tidak valid.");
+    }
 
     const width = imageData.width;
     const height = imageData.height;
 
     const Y = extractLuminance(imageData);
 
-    const coefficients = haarDWT(
-        Y,
-        width,
-        height
-    );
+    const coefficients = haarDWT(Y, width, height);
 
     const LL = coefficients.LL;
 
     const capacity = calculateCapacity(width, height);
 
     const bits = [];
-
-    const step = strength;
 
     forEachBlock(
         coefficients.width,
@@ -802,7 +790,7 @@ function extractWatermark(imageData, strength) {
                     detectQIM(
                         dct,
                         WM_CONFIG.coefficientPairs[p],
-                        step
+                        strength
                     )
                 );
             }
@@ -810,10 +798,7 @@ function extractWatermark(imageData, strength) {
     );
 
     if (bits.length < 64) {
-
-        throw new Error(
-            "Ukuran gambar terlalu kecil untuk diperiksa."
-        );
+        throw new Error("Ukuran gambar terlalu kecil untuk diperiksa.");
     }
 
     const header = bitsToBytes(bits.slice(0, 64));
@@ -823,7 +808,6 @@ function extractWatermark(imageData, strength) {
     );
 
     if (magic !== WM_CONFIG.magic) {
-
         return {
             found: false,
             capacity
@@ -836,14 +820,12 @@ function extractWatermark(imageData, strength) {
     const expectedChecksum =
         (header[6] << 8) | header[7];
 
-    const requiredBits =
-        (8 + messageLength) * 8;
+    const requiredBits = (8 + messageLength) * 8;
 
     if (
         messageLength === 0 ||
-        requiredBits > capacity
+        requiredBits > bits.length
     ) {
-
         return {
             found: false,
             reason: "Header atau panjang pesan tidak valid.",
@@ -855,11 +837,9 @@ function extractWatermark(imageData, strength) {
         bits.slice(64, requiredBits)
     );
 
-    const actualChecksum =
-        calculateChecksum(messageBytes);
+    const actualChecksum = calculateChecksum(messageBytes);
 
     if (actualChecksum !== expectedChecksum) {
-
         return {
             found: false,
             reason: "Checksum tidak cocok. Watermark mungkin rusak.",
@@ -895,9 +875,76 @@ function extractWatermark(imageData, strength) {
 }
 
 
-/* ==============================
-   21. CANVAS CONVERSION
-============================== */
+/* =====================================================
+   21. AUTOMATIC STRENGTH DETECTION
+   ===================================================== */
+
+function extractWatermarkAuto(imageData, preferredStrength) {
+
+    const min = Number(strengthInput.min || 1);
+    const max = Number(strengthInput.max || 100);
+    const step = Math.max(
+        0.1,
+        Number(strengthInput.step || 1)
+    );
+
+    const candidates = [];
+
+    function addCandidate(value) {
+
+        if (
+            Number.isFinite(value) &&
+            value > 0 &&
+            value >= min &&
+            value <= max &&
+            !candidates.some(
+                v => Math.abs(v - value) < 0.000001
+            )
+        ) {
+            candidates.push(value);
+        }
+    }
+
+    addCandidate(Number(preferredStrength));
+
+    for (
+        let value = min, count = 0;
+        value <= max + step / 2 && count < 500;
+        value += step, count++
+    ) {
+        addCandidate(Number(value.toFixed(4)));
+    }
+
+    let lastResult = null;
+
+    for (const strength of candidates) {
+
+        const result = extractWatermark(
+            imageData,
+            strength
+        );
+
+        if (result.found) {
+
+            return {
+                ...result,
+                detectedStrength: strength
+            };
+        }
+
+        lastResult = result;
+    }
+
+    return lastResult || {
+        found: false,
+        reason: "Tidak ada nilai kekuatan watermark yang cocok."
+    };
+}
+
+
+/* =====================================================
+   22. CANVAS CONVERSION
+   ===================================================== */
 
 function imageDataToBlob(imageData) {
 
@@ -909,6 +956,11 @@ function imageDataToBlob(imageData) {
         canvas.height = imageData.height;
 
         const ctx = canvas.getContext("2d");
+
+        if (!ctx) {
+            reject(new Error("Canvas tidak tersedia."));
+            return;
+        }
 
         ctx.putImageData(imageData, 0, 0);
 
@@ -928,11 +980,13 @@ function imageDataToBlob(imageData) {
 }
 
 
-/* ==============================
-   22. DISPLAY IMAGE
-============================== */
+/* =====================================================
+   23. DISPLAY IMAGE
+   ===================================================== */
 
 function displayBlob(blob, imageElement) {
+
+    if (!imageElement) return;
 
     const url = URL.createObjectURL(blob);
 
@@ -947,9 +1001,42 @@ function displayBlob(blob, imageElement) {
 }
 
 
-/* ==============================
-   23. IMAGE UPLOAD EVENT
-============================== */
+/* =====================================================
+   24. DETECTOR PREVIEW
+   ===================================================== */
+
+async function showDetectorPreview(imageData) {
+
+    let imageElement = document.getElementById("detectPreview");
+
+    if (!imageElement) {
+
+        imageElement = document.createElement("img");
+
+        imageElement.id = "detectPreview";
+        imageElement.alt = "Preview foto yang akan diperiksa";
+
+        imageElement.style.display = "block";
+        imageElement.style.width = "100%";
+        imageElement.style.maxHeight = "260px";
+        imageElement.style.objectFit = "contain";
+        imageElement.style.marginTop = "12px";
+        imageElement.style.borderRadius = "10px";
+
+        const host = detectInput.parentElement || document.body;
+
+        host.appendChild(imageElement);
+    }
+
+    const blob = await imageDataToBlob(imageData);
+
+    displayBlob(blob, imageElement);
+}
+
+
+/* =====================================================
+   25. IMAGE UPLOAD EVENT
+   ===================================================== */
 
 imageInput.addEventListener("change", async event => {
 
@@ -986,6 +1073,7 @@ imageInput.addEventListener("change", async event => {
         resultWrap.classList.add("hidden");
 
         watermarkedBlob = null;
+        downloadBtn.disabled = true;
 
         setStatus(
             embedStatus,
@@ -1007,9 +1095,9 @@ imageInput.addEventListener("change", async event => {
 });
 
 
-/* ==============================
-   24. CHARACTER COUNTER
-============================== */
+/* =====================================================
+   26. CHARACTER COUNTER
+   ===================================================== */
 
 ownerInput.addEventListener("input", () => {
 
@@ -1020,9 +1108,9 @@ ownerInput.addEventListener("input", () => {
 });
 
 
-/* ==============================
-   25. STRENGTH SLIDER
-============================== */
+/* =====================================================
+   27. STRENGTH SLIDER
+   ===================================================== */
 
 strengthInput.addEventListener("input", () => {
 
@@ -1030,9 +1118,9 @@ strengthInput.addEventListener("input", () => {
 });
 
 
-/* ==============================
-   26. EMBED BUTTON
-============================== */
+/* =====================================================
+   28. EMBED BUTTON
+   ===================================================== */
 
 embedBtn.addEventListener("click", async () => {
 
@@ -1064,7 +1152,9 @@ embedBtn.addEventListener("click", async () => {
 
         setStatus(
             embedStatus,
-            "Pesan maksimal 160 karakter.",
+            "Pesan maksimal " +
+            WM_CONFIG.maxMessageLength +
+            " karakter.",
             "error"
         );
 
@@ -1073,20 +1163,29 @@ embedBtn.addEventListener("click", async () => {
 
     const strength = Number(strengthInput.value);
 
+    if (!Number.isFinite(strength) || strength <= 0) {
+
+        setStatus(
+            embedStatus,
+            "Nilai kekuatan watermark tidak valid.",
+            "error"
+        );
+
+        return;
+    }
+
     embedBtn.disabled = true;
+    downloadBtn.disabled = true;
 
     setStatus(
         embedStatus,
-        "Sedang melakukan Haar DWT, DCT, dan QIM embedding...",
+        "Menyisipkan watermark menggunakan Haar DWT, Block DCT, dan QIM...",
         "loading"
     );
 
     try {
 
-        // Yield to browser before heavy computation
-        await new Promise(resolve =>
-            setTimeout(resolve, 30)
-        );
+        await new Promise(resolve => setTimeout(resolve, 30));
 
         const result = embedWatermark(
             originalImage,
@@ -1094,9 +1193,46 @@ embedBtn.addEventListener("click", async () => {
             strength
         );
 
+        // Verifikasi hasil sebelum disimpan
+        const verification = extractWatermark(
+            result.imageData,
+            strength
+        );
+
+        if (
+            !verification.found ||
+            verification.message !== message
+        ) {
+            throw new Error(
+                "Verifikasi internal gagal. Coba naikkan strength, " +
+                "gunakan foto lebih besar, atau kurangi panjang pesan."
+            );
+        }
+
         watermarkedBlob = await imageDataToBlob(
             result.imageData
         );
+
+        // Periksa ulang setelah menjadi PNG
+        const pngImage = await loadImage(watermarkedBlob);
+
+        const pngVerification = extractWatermark(
+            pngImage.imageData,
+            strength
+        );
+
+        if (
+            !pngVerification.found ||
+            pngVerification.message !== message
+        ) {
+
+            watermarkedBlob = null;
+
+            throw new Error(
+                "Watermark gagal diverifikasi setelah konversi PNG. " +
+                "Coba foto lain atau strength lebih tinggi."
+            );
+        }
 
         displayBlob(
             watermarkedBlob,
@@ -1105,11 +1241,14 @@ embedBtn.addEventListener("click", async () => {
 
         resultWrap.classList.remove("hidden");
 
+        downloadBtn.disabled = false;
+
         setStatus(
             embedStatus,
-            "Watermark berhasil disisipkan. " +
+            "Berhasil! Watermark lolos verifikasi PNG. " +
             result.usedBits + " bit digunakan dari " +
-            result.capacity + " bit kapasitas.",
+            result.capacity + " bit kapasitas. Strength: " +
+            strength + ".",
             "success"
         );
 
@@ -1120,9 +1259,12 @@ embedBtn.addEventListener("click", async () => {
 
     } catch (error) {
 
+        watermarkedBlob = null;
+        downloadBtn.disabled = true;
+
         setStatus(
             embedStatus,
-            error.message,
+            error.message || "Gagal menyisipkan watermark.",
             "error"
         );
 
@@ -1133,9 +1275,9 @@ embedBtn.addEventListener("click", async () => {
 });
 
 
-/* ==============================
-   27. DOWNLOAD WATERMARKED PNG
-============================== */
+/* =====================================================
+   29. DOWNLOAD WATERMARKED PNG
+   ===================================================== */
 
 downloadBtn.addEventListener("click", () => {
 
@@ -1155,11 +1297,14 @@ downloadBtn.addEventListener("click", () => {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "KRIPTO-WEB-INVISIBLE-WATERMARK.png";
+
+    link.download =
+        "KRIPTO-WEB-INVISIBLE-WATERMARK.png";
 
     document.body.appendChild(link);
 
     link.click();
+
     link.remove();
 
     setTimeout(() => {
@@ -1174,15 +1319,22 @@ downloadBtn.addEventListener("click", () => {
 });
 
 
-/* ==============================
-   28. DETECTOR IMAGE UPLOAD
-============================== */
+/* =====================================================
+   30. DETECTOR IMAGE UPLOAD
+   ===================================================== */
 
 detectInput.addEventListener("change", async event => {
 
-    const file = event.target.files[0];
+    const file = event.target.files &&
+        event.target.files[0];
 
     if (!file) return;
+
+    detectorImage = null;
+
+    detectBtn.disabled = true;
+
+    detectedResult.classList.add("hidden");
 
     try {
 
@@ -1196,13 +1348,25 @@ detectInput.addEventListener("change", async event => {
 
         detectorImage = loaded.imageData;
 
+        await showDetectorPreview(detectorImage);
+
         detectBtn.disabled = false;
 
-        detectedResult.classList.add("hidden");
+        const detectorInfo = document.getElementById(
+            "detectImageInfo"
+        );
+
+        if (detectorInfo) {
+
+            detectorInfo.textContent =
+                loaded.width + " × " +
+                loaded.height + " pixels | " +
+                formatBytes(file.size);
+        }
 
         setStatus(
             detectStatus,
-            "Foto berhasil dimuat: " +
+            "Foto berhasil dimuat dan siap diperiksa: " +
             loaded.width + " × " +
             loaded.height + " pixels.",
             "success"
@@ -1211,20 +1375,21 @@ detectInput.addEventListener("change", async event => {
     } catch (error) {
 
         detectorImage = null;
+
         detectBtn.disabled = true;
 
         setStatus(
             detectStatus,
-            error.message,
+            error.message || "Gagal memuat gambar.",
             "error"
         );
     }
 });
 
 
-/* ==============================
-   29. DETECT BUTTON
-============================== */
+/* =====================================================
+   31. DETECT BUTTON
+   ===================================================== */
 
 detectBtn.addEventListener("click", async () => {
 
@@ -1232,7 +1397,7 @@ detectBtn.addEventListener("click", async () => {
 
         setStatus(
             detectStatus,
-            "Upload foto yang akan diperiksa.",
+            "Upload foto yang akan diperiksa terlebih dahulu.",
             "error"
         );
 
@@ -1245,26 +1410,22 @@ detectBtn.addEventListener("click", async () => {
 
     setStatus(
         detectStatus,
-        "Menganalisis koefisien DWT dan DCT...",
+        "Menganalisis watermark dan mencoba strength secara otomatis...",
         "loading"
     );
 
     try {
 
-        await new Promise(resolve =>
-            setTimeout(resolve, 30)
-        );
+        await new Promise(resolve => setTimeout(resolve, 30));
 
-        const strength = Number(strengthInput.value);
-
-        const result = extractWatermark(
+        const result = extractWatermarkAuto(
             detectorImage,
-            strength
+            Number(strengthInput.value)
         );
 
         detectedResult.classList.remove("hidden");
 
-        if (result.found) {
+        if (result && result.found) {
 
             detectBadge.textContent =
                 "WATERMARK TERDETEKSI";
@@ -1276,11 +1437,12 @@ detectBtn.addEventListener("click", async () => {
                 result.message;
 
             detectDetails.textContent =
-                "Pesan berhasil diekstrak. " +
-                "Checksum valid. " +
+                "Watermark berhasil diekstrak dan checksum valid. " +
                 "Panjang pesan: " +
                 result.messageLength +
-                " byte. Metode: Haar DWT + DCT + QIM.";
+                " byte. Strength terdeteksi: " +
+                result.detectedStrength +
+                ". Metode: Haar DWT + Block DCT + QIM.";
 
             setStatus(
                 detectStatus,
@@ -1291,7 +1453,7 @@ detectBtn.addEventListener("click", async () => {
         } else {
 
             detectBadge.textContent =
-                "WATERMARK TIDAK VALID";
+                "WATERMARK TIDAK DITEMUKAN";
 
             detectBadge.style.color =
                 "var(--danger)";
@@ -1300,10 +1462,11 @@ detectBtn.addEventListener("click", async () => {
                 "Tidak ditemukan watermark valid.";
 
             detectDetails.textContent =
-                result.reason ||
-                "Magic header tidak ditemukan. " +
-                "Pastikan gambar berasal dari encoder KRIPTO-WEB " +
-                "dan gunakan nilai kekuatan watermark yang sama.";
+                (result && result.reason) ||
+                "Magic header KWDM tidak ditemukan. " +
+                "Pastikan foto berasal dari PNG hasil download " +
+                "encoder KRIPTO-WEB, bukan screenshot atau gambar " +
+                "yang dikompres ulang.";
 
             setStatus(
                 detectStatus,
@@ -1314,9 +1477,23 @@ detectBtn.addEventListener("click", async () => {
 
     } catch (error) {
 
+        detectedResult.classList.remove("hidden");
+
+        detectBadge.textContent =
+            "PEMERIKSAAN GAGAL";
+
+        detectBadge.style.color =
+            "var(--danger)";
+
+        detectedText.textContent =
+            "Pemeriksaan tidak dapat diselesaikan.";
+
+        detectDetails.textContent =
+            error.message || "Terjadi kesalahan saat deteksi.";
+
         setStatus(
             detectStatus,
-            error.message,
+            error.message || "Terjadi kesalahan saat deteksi.",
             "error"
         );
 
@@ -1327,16 +1504,20 @@ detectBtn.addEventListener("click", async () => {
 });
 
 
-/* ==============================
-   30. INITIALIZATION
-============================== */
+/* =====================================================
+   32. INITIALIZATION
+   ===================================================== */
 
 function initializeWatermark() {
 
     embedBtn.disabled = true;
+
     detectBtn.disabled = true;
 
-    strengthValue.textContent = strengthInput.value;
+    downloadBtn.disabled = true;
+
+    strengthValue.textContent =
+        strengthInput.value;
 
     charCount.textContent =
         "0/" + WM_CONFIG.maxMessageLength;

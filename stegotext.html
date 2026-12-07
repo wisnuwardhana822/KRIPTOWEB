@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e1a">
+    <meta name="description" content="KRIPTO-WEB Text Steganography Laboratory">
+
+    <title>Stegotext | KRIPTO-WEB</title>
+
+    <link rel="stylesheet" href="stegotext.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">🔐 KRIPTO-WEB</a>
+    <span class="module-label">TEXT STEGANOGRAPHY MODULE</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">SECURITY MODULE / 08</span>
+        <h1>STEGOTEXT</h1>
+        <p>
+            Automatically hide secret messages inside generated
+            text using multiple text steganography techniques.
+        </p>
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            STEGOTEXT ENGINE READY
+        </div>
+    </section>
+
+    <!-- ENCODER -->
+    <section class="panel" id="encoder">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-number">01 / ENCODER</span>
+                <h2>Sembunyikan Pesan</h2>
+                <p>
+                    Masukkan pesan rahasia dan pilih metode.
+                    Teks penyamaran akan dibuat otomatis.
+                </p>
+            </div>
+            <span class="tag">ENCODER</span>
+        </div>
+
+        <div class="field">
+            <label for="secretInput">Pesan Rahasia</label>
+            <textarea
+                id="secretInput"
+                maxlength="120"
+                placeholder="Contoh: JANGAN PERNAH KAMU BERJUDI"
+            ></textarea>
+            <small id="secretCount">0 karakter</small>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="encodeMethod">Metode Penyembunyian</label>
+
+                <select id="encodeMethod">
+                    <option value="first">1. Huruf Awal Setiap Kata</option>
+                    <option value="last">2. Huruf Akhir Setiap Kata</option>
+                    <option value="middle">3. Huruf Tengah Setiap Kata</option>
+                    <option value="sentenceFirst">4. Huruf Awal Setiap Kalimat</option>
+                    <option value="sentenceLast">5. Huruf Akhir Setiap Kalimat</option>
+                    <option value="lineFirst">6. Huruf Awal Setiap Baris</option>
+                    <option value="lineLast">7. Huruf Akhir Setiap Baris</option>
+                    <option value="nth">8. Karakter pada Posisi ke-N</option>
+                </select>
+
+                <div class="info-box">
+                    <strong>Informasi Metode</strong>
+                    <p id="encodeMethodInfo">
+                        Huruf pertama setiap kata membentuk pesan rahasia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="field" id="stepField">
+                <label for="stepSize">Interval Karakter ke-N</label>
+                <input
+                    type="number"
+                    id="stepSize"
+                    min="2"
+                    max="20"
+                    value="4"
+                >
+                <small>
+                    Digunakan khusus untuk metode karakter ke-N.
+                </small>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label>Hasil Teks Penyamaran Otomatis</label>
+            <div class="auto-info">
+                <span class="status-dot"></span>
+                Teks dibuat otomatis oleh sistem.
+                Tidak perlu mengetik kalimat penyamaran.
+            </div>
+        </div>
+
+        <button type="button" class="primary-btn" id="encodeBtn">
+            ◈ GENERATE STEGOTEXT
+        </button>
+
+        <div class="result-box hidden" id="encodeResult">
+
+            <div class="result-header">
+                <strong>HASIL STEGOTEXT</strong>
+                <span class="result-status success-text" id="encodeStatus">
+                    VERIFIED
+                </span>
+            </div>
+
+            <div class="result-content" id="stegotextOutput"></div>
+
+            <div class="decoded-preview">
+                <span>HASIL EKSTRAKSI:</span>
+                <strong id="encodedMessage"></strong>
+            </div>
+
+            <div class="decoded-preview">
+                <span>METODE:</span>
+                <strong id="generatedMethod"></strong>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" class="secondary-btn" id="copyStegotext">
+                    COPY STEGOTEXT
+                </button>
+
+                <button type="button" class="secondary-btn" id="downloadStegotext">
+                    DOWNLOAD TXT
+                </button>
+
+                <button type="button" class="secondary-btn" id="regenerateBtn">
+                    ↻ GENERATE AGAIN
+                </button>
+            </div>
+
+        </div>
+
+        <div class="message hidden" id="encodeMessage"></div>
+
+    </section>
+
+    <!-- DECODER -->
+    <section class="panel" id="decoder">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-number">02 / DECODER</span>
+                <h2>Deteksi Pesan Rahasia</h2>
+                <p>
+                    Ekstrak pesan rahasia dari teks stegotext.
+                </p>
+            </div>
+            <span class="tag">DECODER</span>
+        </div>
+
+        <div class="field">
+            <label for="decodeInput">Teks Stegotext</label>
+            <textarea
+                id="decodeInput"
+                class="large-textarea"
+                placeholder="Masukkan atau tempel teks stegotext di sini..."
+            ></textarea>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="decodeMethod">Metode Ekstraksi</label>
+
+                <select id="decodeMethod">
+                    <option value="first">Huruf Awal Setiap Kata</option>
+                    <option value="last">Huruf Akhir Setiap Kata</option>
+                    <option value="middle">Huruf Tengah Setiap Kata</option>
+                    <option value="sentenceFirst">Huruf Awal Setiap Kalimat</option>
+                    <option value="sentenceLast">Huruf Akhir Setiap Kalimat</option>
+                    <option value="lineFirst">Huruf Awal Setiap Baris</option>
+                    <option value="lineLast">Huruf Akhir Setiap Baris</option>
+                    <option value="nth">Karakter pada Posisi ke-N</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="decodeStep">Interval Karakter ke-N</label>
+                <input
+                    type="number"
+                    id="decodeStep"
+                    min="2"
+                    max="20"
+                    value="4"
+                >
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label for="groupPattern">Pola Spasi Pesan (Opsional)</label>
+            <input
+                type="text"
+                id="groupPattern"
+                placeholder="Contoh: 6-6-4-7"
+            >
+            <small>
+                Gunakan jumlah karakter setiap kata, dipisahkan tanda hubung.
+                Kosongkan jika ingin hasil tanpa spasi.
+            </small>
+        </div>
+
+        <button type="button" class="primary-btn" id="decodeBtn">
+            ⌕ EXTRACT SECRET MESSAGE
+        </button>
+
+        <div class="result-box hidden" id="decodeResult">
+
+            <div class="result-header">
+                <strong>HASIL PEMERIKSAAN</strong>
+                <span class="result-status success-text">
+                    MESSAGE EXTRACTED
+                </span>
+            </div>
+
+            <div class="decoded-message" id="decodedOutput"></div>
+
+            <div class="decoded-preview">
+                <span>JUMLAH KARAKTER:</span>
+                <strong id="decodedCount">0</strong>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" class="secondary-btn" id="copyDecoded">
+                    COPY MESSAGE
+                </button>
+            </div>
+
+        </div>
+
+        <div class="message hidden" id="decodeMessage"></div>
+
+    </section>
+
+    <!-- LEARNING NOTES -->
+    <section class="panel learning-panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-number">03 / LEARNING NOTES</span>
+                <h2>Algorithm Process</h2>
+            </div>
+        </div>
+
+        <div class="algorithm-grid">
+
+            <article class="algorithm-card">
+                <span>01</span>
+                <h3>Secret Message</h3>
+                <p>Pengguna memasukkan pesan rahasia yang akan disembunyikan.</p>
+            </article>
+
+            <article class="algorithm-card">
+                <span>02</span>
+                <h3>Encoding Method</h3>
+                <p>Pengguna memilih satu dari delapan metode penyembunyian.</p>
+            </article>
+
+            <article class="algorithm-card">
+                <span>03</span>
+                <h3>Automatic Generation</h3>
+                <p>Sistem menghasilkan satu teks penyamaran secara otomatis dan bervariasi.</p>
+            </article>
+
+            <article class="algorithm-card">
+                <span>04</span>
+                <h3>Message Extraction</h3>
+                <p>Decoder mengambil karakter sesuai metode yang digunakan.</p>
+            </article>
+
+        </div>
+
+        <div class="info-box final-info">
+            <strong>Catatan Pembelajaran</strong>
+            <p>
+                Steganografi teks menyembunyikan informasi di dalam
+                teks pembawa. Teknik ini berbeda dari kriptografi
+                karena tujuan utamanya adalah menyamarkan keberadaan
+                pesan, bukan mengubah pesan menjadi ciphertext.
+            </p>
+            <p>
+                Delapan metode pada modul ini merupakan demonstrasi
+                teknik penyisipan berbasis posisi karakter. Metode
+                ini bukan pengganti enkripsi untuk perlindungan data
+                yang kuat.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <strong>🔐 KRIPTO-WEB</strong>
+        <p>Classic Cryptography & Text Steganography Laboratory</p>
+        <p>Developed by Wisnu Wardhana © 2026</p>
+        <a href="index.html">← KEMBALI KE DASHBOARD</a>
+    </footer>
+
+</main>
+
+<script src="stegotext.js"></script>
+
+</body>
+</html>
